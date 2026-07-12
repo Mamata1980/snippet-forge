@@ -1,31 +1,23 @@
 # ──────────────────────────────────────────────────────────────────
-#  SnippetForge – Render Blueprint
-#  https://render.com/docs/blueprint-spec
+#  SnippetForge – Render Blueprint (Free Tier Compatible)
 # ──────────────────────────────────────────────────────────────────
 services:
   - type: web
     name: snippet-forge
     env: docker
     dockerfilePath: ./Dockerfile
-    plan: free          # Change to "starter" for always-on
+    plan: free
     healthCheckPath: /api/health
-
-    # Persistent disk for SQLite
-    disk:
-      name: snippet-forge-data
-      mountPath: /var/data
-      sizeGB: 1
 
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATABASE_PATH
-        value: /var/data/database.db
+        value: /tmp/database.db
       - key: JWT_SECRET
-        generateValue: true          # Render auto-generates a secure secret
+        generateValue: true
       - key: NEXT_PUBLIC_APP_URL
-        sync: false                  # Fill in your Render URL after first deploy
-      # Optional – fill in your Stripe keys for real billing:
+        sync: false
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
